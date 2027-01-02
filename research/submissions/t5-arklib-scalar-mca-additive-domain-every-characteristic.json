@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Scalar mutual correlated agreement on additive domains in every prime characteristic: the error is at least (n-p^3)/((p-1)|F|) at degree n/p^2",
+  "claim": "Let the evaluation domain be an additive subgroup of a finite field of characteristic p, with n domain points and field size q. At output and witness degree n/p^2, agreement threshold A at most (p^3+p-1)n/p^4 and permitted agreement loss s below (p^3-p^2-1)n/p^4, the scalar combiner's mutual-correlated-agreement error is at least (n-p^3)/((p-1)q). The pinned library proves this for characteristic two, where the count of challenges is n-8 and the factor p-1 is one; this record proves it for every prime characteristic. The two received words are the evaluations of W X^(n/p) and W X^(n/p^2), where W is the subspace polynomial of a subgroup U of index p^3. Each subgroup H of index p has subspace polynomial X^(n/p) + a_H X^(n/p^2) + R_H with deg R_H at most n/p^3, and the candidate -W R_H agrees with the combination at challenge a_H exactly on the union of U and H, which is (p^3+p-1)n/p^4 points. The subgroups that do not contain U give (n-p^3)/(p-1) distinct challenges, and the permitted loss leaves too many agreements for any witness pair.",
+  "novelty": "One step of the pinned proof is genuinely about characteristic two and is the whole of the difference. There a hyperplane determines the functional that cuts it out, because 1 is the only nonzero scalar, and the pinned proof settles that by decide on the two-element coordinate space; the n-8 functionals with a nonzero second block therefore give n-8 distinct challenges. For p > 2 each hyperplane carries p-1 functionals, so equal challenges force only proportional functionals, and the count of challenges is of the functionals' projective classes. This record proves that proportionality from scratch, by taking a vector where the first functional is 1 and reading the second functional off the standard basis, and then counts the classes, which is where the factor p-1 in the bound comes from. Three further base-two steps are replaced by their characteristic-p forms: the subspace polynomial of an additive subgroup is p-linearized by Ore's theorem rather than two-linearized, the top-part degree bound that leaves deg R_H at most n/p^3 is taken at base p, and the four kernel and intersection cardinalities of the coordinate space are proved by rank-nullity in place of the binary computations. The degree budget, tight at p = 2, has room to spare for p > 2.",
+  "limitations": "The thresholds are the ones this construction yields, not sharp ones: the bound is stated at degree n/p^2, threshold at most (p^3+p-1)n/p^4 and loss below (p^3-p^2-1)n/p^4, and says nothing above those. The factor p-1 is what the projective count gives and is not claimed to be optimal. The domain must be an additive subgroup of the field, so n is a power of p, and for n at most p^3 the bound is zero. The record bounds the scalar combiner's error from below only; it says nothing about the affine two-challenge error, and nothing about upper bounds. The pinned library's own scalar-combiner upper bounds at a given loss need 2n + d + 1 at most 3A, which fails in this regime, so they do not bound these challenges.",
+  "research_direction": "Scalar combiner lower bounds on additive domains beyond characteristic two",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/SubspaceSeparation.lean",
+      "relationship": "The characteristic-two lower bound, which is the p = 2 case of this record, and whose private helpers' characteristic-p forms this record proves."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Basic.lean",
+      "relationship": "The definitions of the scalar error, the exceptional candidate and the agreement loss that this record's statement uses."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/FieldTheory/BinaryAddSubgroup.lean",
+      "relationship": "The binary coordinate space and its kernel counts, whose characteristic-p forms this record proves."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/Polynomial/SubspacePolynomial.lean",
+      "relationship": "The subspace polynomial, its degree and its roots, used unchanged."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked which results in the pinned library carry a characteristic-two hypothesis that is an artefact of the available machinery rather than of the mathematics, and walked the subspace-separation lower bound step by step to see where base two is really used. Every counting step generalizes by rank-nullity, and the one genuine obstacle is that a hyperplane determines its functional only in characteristic two, which turns the count of challenges into a projective one."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-scalar-mca-additive-domain-every-characteristic.json",
+    "reproduce": "Lean 4.36.0 against the pinned ArkLib at 08dd9464: lake env lean --trust=0 exits 0 on the bundle. #print axioms reports propext, Classical.choice and Quot.sound only, for Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the characteristic-p coordinate space and its four kernel and intersection cardinalities, the proportionality of two functionals with the same kernel and the projective count of challenges that follows, and assembled the scalar mutual-correlated-agreement lower bound on additive domains over every prime characteristic, reusing the p-linearized subspace polynomial and its base-p top-part degree bound."
+  }
+}
